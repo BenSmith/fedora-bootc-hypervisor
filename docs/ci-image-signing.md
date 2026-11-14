@@ -8,7 +8,7 @@ Cited from `.forgejo/workflows/seal-signing-key.yml`,
 `.forgejo/workflows/seal-registry-auth.yml`, the five Forgejo
 workflows that sign (`build-hypervisor.yml`, `build-hypervisor-f44-quick.yml`,
 `build-hypervisor-f45-quick.yml`, `build-minimal-bootc.yml`,
-`publish-negativo-rpms.yml`), and `CLAUDE.md`.
+`publish-negativo-rpms.yml`), and `CONTRIBUTING.md`.
 
 The bundle images are signed on the same runner with the same sealed key, by
 workloadctl's `build-workload-images.yml`
@@ -33,7 +33,7 @@ only in how the private key reaches the signer.
 
 The Forgejo runner is `runs-on: native` — it executes build jobs directly on the
 runner VM rather than in a container (see the container-in-container note in
-`CLAUDE.md`). Build jobs run as root children of `forgejo-runner.service`, so
+`CONTRIBUTING.md`). Build jobs run as root children of `forgejo-runner.service`, so
 anything the service can read, a build job can read. That cuts both ways: it is
 what makes the credential approach possible, and it is why a plain repo secret is
 worth avoiding — a secret in the job environment is exposed to every job,

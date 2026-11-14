@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Every registry write in CI passes the sealed login.
 
-The homelab registry takes pushes only from `ci` (F25 in the 2026-10 audit:
-zot answered anonymous pushes from anywhere on the LAN, and hosts accept the
-mirrored public names unsigned). zot's side is the registry bundle's config,
+The homelab registry takes pushes only from `ci` (zot would otherwise answer
+anonymous pushes from anywhere on the LAN, and hosts accept the mirrored
+public names unsigned). zot's side is the registry bundle's config,
 which workloadctl's suite holds. This side: every Forgejo step that writes to
 the registry (`podman push`, a `skopeo copy` to a floating or dated tag)
 passes the sealed login, in a step that refuses to run without it. A push step

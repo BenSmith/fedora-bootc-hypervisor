@@ -206,7 +206,7 @@ class TestDocCitations(unittest.TestCase):
         self.assertTrue(self._resolves(probe, "docs/ci-image-signing.md"))
 
     def test_link_targets_are_checked_at_any_extension(self):
-        """The Q3-9 class: a `.md` → non-`.md` link. The extension filter on
+        """A `.md` → non-`.md` link. The extension filter on
         CITATION means only the link rule can see these."""
         probe = GIT_ROOT / "README.md"
         self.assertFalse(self._link_resolves(probe, "workloadctl/justfile"))

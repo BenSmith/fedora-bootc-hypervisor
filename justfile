@@ -323,7 +323,7 @@ push-all:
 # type, which config.toml they mount and where the output lands; the rest --
 # the privileged run, the four bind mounts, the shared store/rpmmd caches
 # (which are what make a second build fast) and the --chown back to the
-# invoking user -- is one invocation that used to be written twice.
+# invoking user -- is one invocation.
 _bib image type config subdir rootfs:
   #!/usr/bin/env bash
   set -euo pipefail

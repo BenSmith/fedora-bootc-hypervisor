@@ -44,8 +44,8 @@ class OsImages(unittest.TestCase):
 
     def test_the_os_scan_asks_fedora_not_a_scanner(self):
         # Everything in an OS image is a Fedora package: grype's matches in
-        # podman's vendored Go modules and the kernel's NVD entries were
-        # 113 findings on 2026-10-17, none of which a rebuild could change.
+        # podman's vendored Go modules and the kernel's NVD entries are over a
+        # hundred findings, none of which a rebuild could change.
         text = OS_SCAN.read_text()
         self.assertIn("dnf -q check-upgrade --security", text)
         self.assertNotIn("grype", text)

@@ -217,7 +217,7 @@ No new `:43` builds. Old `:43-YYYYMMDD` tags remain in GHCR as immutable history
 
 ## Building Locally
 
-Requires [just](https://github.com/casey/just) and podman.
+Requires [just](https://github.com/casey/just) and podman. [CONTRIBUTING.md](CONTRIBUTING.md) covers the build chain, how the image gets workloadctl, and the conventions.
 
 ```bash
 # Container images

@@ -133,7 +133,6 @@ docs/
   emergency-recovery.md                   Boot recovery procedures
   ci-image-signing.md                     How each forge gets the signing key; the Forgejo sealed-credential scheme
   cosign-local-redirect-loop.md           Why CI signs via containers/image instead of the cosign CLI
-  ideas.md                                Scratch list, not a plan of record
 
 .github/workflows/                        build-minimal-bootc.yml (daily), build-hypervisor.yml (on its completion),
                                           image-test.yml (PR gate)
@@ -146,6 +145,7 @@ docs/
                                           (hypervisor.Containerfile's HOMELAB_RPMS), signature checked first.
 
 justfile                                  Build automation (see Build System below)
+CONTRIBUTING.md                           Build chain, how the image gets workloadctl, conventions, CI
 ```
 
 ## Build System (justfile)

@@ -42,8 +42,8 @@ class TestImageLintGate(unittest.TestCase):
         once partway through, so a regression in the packages layer fails at
         the packages layer, and once at the end, because everything after the
         first call — the workloadctl RPM and what it drags in — was otherwise
-        checked only incidentally by the variants. That gap is what turned a
-        packaging bug in a workloadctl dependency into a hypervisor-amd build
+        checked only incidentally by the variants, so a packaging bug in a
+        workloadctl dependency would surface as a hypervisor-amd build
         failure.
 
         The count is not the invariant. The invariant is that every call is a

@@ -4,7 +4,7 @@
 /dev/uinput and the nodes under /devices/virtual/input go to a `uinput`
 group; the physical keyboards and mice stay `input`'s. A streaming workload
 that grants /dev/uinput joins `uinput`, and so cannot read every key typed at
-the host (audit F16). A rule that handed a node to `input` would build green.
+the host. A rule that handed a node to `input` would build green.
 """
 import re
 import unittest

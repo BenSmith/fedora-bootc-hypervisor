@@ -2,14 +2,12 @@
 """The image takes ssh passwords from the LAN only, and fail2ban's sshd
 jail is on.
 
-Audit L19 (2026-10-17): both production hosts took passwords from every
-address, the admin account has a password and NOPASSWD sudo, and fail2ban
-ran with no jail, so a guessed password from anywhere was root, as fast as
-sshd would answer. The user chose passwords from the LAN, keys from
-anywhere. On the proving host, sshd -T over Fedora's drop-ins and
-workloadctl's gave passwords to 192.168.0.50 and fe80::1 and not to
-10.0.0.5; the jail, live, banned the proving client after its fifth
-invalid user, through firewalld. The addresses are a build argument
+The admin account has a password and NOPASSWD sudo, so with passwords from
+every address and fail2ban running no jail, a guessed password from anywhere
+is root, as fast as sshd will answer. So passwords come from the LAN only,
+keys from anywhere: sshd -T over Fedora's drop-ins and workloadctl's gives
+passwords to a LAN address and fe80::1 and not to 10.0.0.5, and the jail
+bans a client after its fifth invalid user, through firewalld. The addresses are a build argument
 (SSHD_PASSWORD_ADDRESSES), the user's LAN by default.
 """
 import configparser

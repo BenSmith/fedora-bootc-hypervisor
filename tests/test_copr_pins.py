@@ -52,8 +52,8 @@ class TestTheImageInstallsThePinnedRPMs(unittest.TestCase):
         only check between Copr and the image. It reads the project's key
         committed beside it, and _pkgverify_level makes it refuse an
         unsigned package, which `rpmkeys -K` alone passes on its digests
-        (both seen 2026-10-06: a package signed by another key and an
-        unsigned one, each served from a local repository, were refused)."""
+        (a package signed by another key and an unsigned one, each served
+        from a local repository, are both refused)."""
         fetch = (COPR / "fetch").read_text()
         self.assertIn('key=$(dirname "$(realpath "$0")")/$project.gpg', fetch)
         self.assertIn("--define '_pkgverify_level signature' -K", fetch)
@@ -75,8 +75,7 @@ class TestTheImageInstallsThePinnedRPMs(unittest.TestCase):
         """build-base-local's WORKLOADCTL_LOCAL and MOATERY_LOCAL hand podman
         a build context named as the fetch stage, holding the RPM where the
         stage puts it. podman then takes the context for every --from= of
-        that name and does not build the stage (seen with podman 5.8.7,
-        2026-10-06); a context of any other name is ignored and the image
+        that name and does not build the stage (podman 5.8.7); a context of any other name is ignored and the image
         quietly gets the Copr release."""
         justfile = (REPO_ROOT / "justfile").read_text()
         for project in PROJECTS:

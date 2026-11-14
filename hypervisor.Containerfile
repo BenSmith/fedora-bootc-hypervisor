@@ -163,7 +163,7 @@ RUN if ls /tmp/ca-trust-inject/*.crt >/dev/null 2>&1; then \
 # root is trust that no bundle inspection would reveal. `find /etc/pki -xtype l`
 # to check, `-delete` to sweep.
 #
-# Settled 2026-08-09: detection, not a boot-time fix. `workloadctl diagnose`
+# Detection, not a boot-time fix. `workloadctl diagnose`
 # carries `ca_trust_anchor_check` (lib/cmd_diagnose.py), which asks whether each
 # configured anchor is actually in the extracted bundle and names the right
 # repair — restoring extracted/ from the booted deployment where every anchor is
@@ -389,13 +389,13 @@ RUN printf 'add_dracutmodules+=" lvm dm "\n' \
     rm -rf /tmp/dracut; \
     rmdir /var/roothome 2>/dev/null || true
 
-# SELinux: device access is NOT granted host-wide here. This image used to run
+# SELinux: device access is NOT granted host-wide here. Not
 # `setsebool -P container_use_devices on`, which reads like "GPU access" but
 # expands to read/write/ioctl/map on every device_node type — ~200 of them,
 # including fixed_disk_device_t, lvm_control_t, kvm_device_t and tpm_device_t —
 # for the container_domain *attribute*, which every udica-derived
-# wl_<name>.process type is a member of. It was the one grant a per-workload
-# policy.cil could not scope down.
+# wl_<name>.process type is a member of. It is a grant a per-workload
+# policy.cil cannot scope down.
 #
 # Nothing needs that breadth. What GPU workloads actually touch (verified
 # against a live /run/cdi/nvidia.yaml) is two types:

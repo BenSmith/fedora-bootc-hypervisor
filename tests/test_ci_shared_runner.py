@@ -1,12 +1,12 @@
 """The Forgejo runner runs two jobs at once, in one root image store and one
 /tmp, so a name two jobs can both write is a race.
 
-On 2026-10-18 the two NVIDIA variants of one nightly build both rechunked to
-localhost/hypervisor-nvidia:rechunked-44; the first to finish untagged it in
-its cleanup, and the other's push, eight seconds later, found no image. With
-the timing shifted the same overlap pushes one variant's image, signed, under
-the other's tag. Every push also wrote /tmp/digest.txt, where a job could read
-another's digest and copy it onto its own floating tag.
+If the two NVIDIA variants of one nightly build both rechunk to
+localhost/hypervisor-nvidia:rechunked-44, the first to finish untags it in
+its cleanup and the other's push finds no image; with the timing shifted the
+same overlap pushes one variant's image, signed, under the other's tag. A
+shared /tmp/digest.txt would let a job read another's digest and copy it onto
+its own floating tag.
 """
 import re
 import unittest

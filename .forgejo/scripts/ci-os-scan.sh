@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Report-only check of a locally built OS image against Fedora's security
-# advisories (audit F26):
+# advisories:
 #
 #     ci-os-scan.sh LOCAL-REF
 #

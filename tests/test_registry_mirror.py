@@ -86,14 +86,18 @@ class TestRegistryMirrorIsGated(unittest.TestCase):
         # it.
         self.assertNotIn("insecure", self._directives())
 
-    def test_every_mirror_is_the_homelab_cache(self):
+    def test_every_mirror_is_its_upstreams_namespace_in_the_cache(self):
         locations = re.findall(r"^location = \"(.+)\"$", self._directives(),
                                re.MULTILINE)
-        mirrors = [loc for loc in locations if loc == "registry.local"]
-        # One [[registry]] + one [[registry.mirror]] per upstream, and every
-        # mirror is the cache — a mirror pointing anywhere else is not a cache.
-        self.assertEqual(len(locations), 2 * len(mirrors), self.mirrors)
-        self.assertGreater(len(mirrors), 0)
+        # One [[registry]] + one [[registry.mirror]] per upstream. The mirror
+        # is the cache's namespace for that upstream: zot syncs only names
+        # under a destination, so a bare registry.local mirror would send the
+        # cache's own repositories upstream.
+        self.assertEqual(len(locations) % 2, 0, locations)
+        pairs = list(zip(locations[::2], locations[1::2]))
+        self.assertGreater(len(pairs), 0)
+        for upstream, mirror in pairs:
+            self.assertEqual(mirror, f"registry.local/{upstream}")
 
 
 if __name__ == "__main__":

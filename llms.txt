@@ -35,7 +35,7 @@ The base hypervisor image (`hypervisor.Containerfile`) is headless and includes:
 - **Security**: fail2ban, SELinux policy, audit, seatd
 - **Utilities**: tmux, neovim, just, jq, distrobox, fwupd
 
-Enabled services: avahi-daemon, fail2ban, firewalld, libvirtd, seatd, sshd, tuned — plus the workloadctl exporter timers (RPM preset) and, in the NVIDIA variants, nvidia-persistenced and nvidia-cdi-generator.
+Enabled services: avahi-daemon, fail2ban, firewalld, libvirtd, seatd, sshd, tuned — plus the workloadctl exporter timers (RPM preset) and, in the NVIDIA variants, nvidia-persistenced and the toolkit's nvidia-cdi-refresh.
 
 ### GPU Variants
 
@@ -112,7 +112,6 @@ security/
 
 systemd/
   emergency-access.conf                   Emergency shell drop-in
-  nvidia-cdi-generator.service            NVIDIA CDI device list generator
 
 containers.conf.d/10-pasta-no-splice.conf Disable pasta's loopback splice() fast path (throughput regression)
 registries.conf.d/mirrors.conf            Route public-registry pulls through the registry.local pull-through cache.

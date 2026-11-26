@@ -120,14 +120,13 @@ RUN /usr/libexec/hypervisor-build/selinux-store-copyup && \
 # store defect should report itself, not surface later as something else.
 RUN /usr/libexec/hypervisor-build/selinux-store-verify
 
-# Generate CDI specification for nvidia-container-toolkit (modern approach for podman/crun)
-# Install service to generate CDI spec on first boot
-COPY systemd/nvidia-cdi-generator.service /etc/systemd/system/nvidia-cdi-generator.service
+# The toolkit's nvidia-cdi-refresh writes /run/cdi/nvidia.yaml; workloadctl's
+# NVIDIA units order after it.
 RUN printf '[Unit]\nDescription=Initialize NVIDIA UVM device nodes\nBefore=workloads.slice\nAfter=nvidia-persistenced.service\n\n[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=/usr/bin/nvidia-smi\n\n[Install]\nWantedBy=multi-user.target\n' \
     > /etc/systemd/system/nvidia-init.service && \
     systemctl enable nvidia-persistenced && \
     systemctl enable nvidia-init.service && \
-    systemctl enable nvidia-cdi-generator.service && \
+    systemctl enable nvidia-cdi-refresh.path nvidia-cdi-refresh.service && \
     bootc container lint --fatal-warnings \
         --skip var-tmpfiles --skip var-log --skip nonempty-run-tmp
 # ^ Same exemptions as the base image; see the comment on the lint call in

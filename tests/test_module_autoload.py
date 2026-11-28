@@ -145,6 +145,15 @@ class Derivation(unittest.TestCase):
     def test_the_shipped_keep_list_keeps_the_virtio_nic(self):
         self.assertIn("virtio_net", self.m.read_keep(KEEP.read_text()))
 
+    def test_the_shipped_keep_list_keeps_workloadctls_drop_log(self):
+        """workload-filter.nft's drop log rule rate-limits and logs to the
+        kernel log; refused either, the whole file fails to load and no VM
+        workload starts."""
+        names = self.m.read_keep(KEEP.read_text())
+        for name in ("nft_limit", "nft_log", "nf_log_syslog"):
+            with self.subTest(module=name):
+                self.assertIn(name, names)
+
 
 class Wiring(unittest.TestCase):
 

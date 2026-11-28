@@ -5,16 +5,20 @@
 # module of the image's kernel fails the build.
 
 # workloadctl's egress and inspector rules (nftables/*.nft: dnat, ct,
-# socket cgroupv2), its packet capture (lib/pcap.py: log group) and the
-# wl-egress dummy link. A moathut hut's rules (moatery's
-# moathut/netns.py: a nat chain's dnat, a netdev egress chain) need only
-# nf_tables, nft_nat and nft_chain_nat of these.
+# socket cgroupv2), its drop log (workload-filter.nft: limit, log level to
+# the kernel log), its packet capture (lib/pcap.py: log group) and the
+# wl-egress dummy link. The filter file loads whole or not at all, so a
+# missing one stops every VM workload, filtered or not. A moathut hut's
+# rules (moatery's moathut/netns.py: a nat chain's dnat, a netdev egress
+# chain) need only nf_tables, nft_nat and nft_chain_nat of these.
 nf_tables
 nft_ct
 nft_nat
 nft_chain_nat
 nft_socket
+nft_limit
 nft_log
+nf_log_syslog
 nfnetlink_log
 dummy
 

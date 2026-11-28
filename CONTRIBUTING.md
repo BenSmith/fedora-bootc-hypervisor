@@ -47,6 +47,15 @@ tracked `cosign.pub`; see [docs/ci-image-signing.md](docs/ci-image-signing.md).
   `workloadctl.commit`. Dispatching with `rpms: copr` builds the pinned Copr
   releases instead. A missing package or metadata the key did not sign fails
   the build. `hypervisor.Containerfile` itself knows only Copr.
+- **Branch builds.** `build-hypervisor-branch.yml` (manual) is the quick
+  build for Fedora 44 or 45 with workloadctl and moatery each from a group
+  the dispatch names: a branch's (`branch-<slug>-fedora-<version>`, which a
+  dispatch of that repository's Forgejo CI on the branch publishes) or
+  main's, the default. The image is labelled `workloadctl.group` and
+  `moatery.group`. With no `tag` it pushes the quick workflows' tags,
+  floating ones moved; with `tag` T it pushes `<version>-T` and each
+  variant's `<prefix><version>-T` only. The variants build on the digest
+  the base pushed.
 - **Local builds.** `WORKLOADCTL_LOCAL` / `MOATERY_LOCAL` (a checkout or an
   RPM) on `just build-base-local` replace a fetch stage with a named build
   context of the stage's name.

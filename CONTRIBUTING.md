@@ -48,10 +48,10 @@ tracked `cosign.pub`; see [docs/ci-image-signing.md](docs/ci-image-signing.md).
   releases instead. A missing package or metadata the key did not sign fails
   the build. `hypervisor.Containerfile` itself knows only Copr.
 - **Branch builds.** `build-hypervisor-branch.yml` (manual) is the quick
-  build for Fedora 44 or 45 with workloadctl and moatery each from a group
-  the dispatch names: a branch's (`branch-<slug>-fedora-<version>`, which a
-  dispatch of that repository's Forgejo CI on the branch publishes) or
-  main's, the default. The image is labelled `workloadctl.group` and
+  build for Fedora 44 or 45 with workloadctl and moatery each from a branch
+  the dispatch names: the RPMs a dispatch of that repository's Forgejo CI
+  on the branch published (`branch-<slug>-fedora-<version>`), or main's,
+  the default. The image is labelled `workloadctl.group` and
   `moatery.group`. With no `tag` it pushes the quick workflows' tags,
   floating ones moved; with `tag` T it pushes `<version>-T` and each
   variant's `<prefix><version>-T` only. The variants build on the digest

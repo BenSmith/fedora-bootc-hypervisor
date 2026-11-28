@@ -316,8 +316,8 @@ class BranchWorkflow(unittest.TestCase):
 
     def setup(self, **env):
         script = run_script(jobs(self.text)["setup"])
-        return self.run_step(script, **{"TAG": "", "WORKLOADCTL_GROUP": "",
-                                        "MOATERY_GROUP": "", **env})
+        return self.run_step(script, **{"TAG": "", "WORKLOADCTL_BRANCH": "",
+                                        "MOATERY_BRANCH": "", **env})
 
     def step(self, job, name):
         named = {s.split("\n", 1)[0]: s for s in steps(jobs(self.text)[job])}
@@ -331,12 +331,23 @@ class BranchWorkflow(unittest.TestCase):
         self.assertEqual(out["workloadctl_group"], "fedora-45")
         self.assertEqual(out["moatery_group"], "fedora-45")
 
-    def test_a_custom_tag_and_branch_groups_are_passed_on(self):
-        done, out, _ = self.setup(TAG="try-1.b", MOATERY_GROUP="branch-x-fedora-45")
+    def test_a_custom_tag_and_branches_are_passed_on(self):
+        done, out, _ = self.setup(TAG="try-1.b", MOATERY_BRANCH="filters-design",
+                                  VERSION="44")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual((out["tag"], out["custom"]), ("try-1.b", "1"))
-        self.assertEqual(out["moatery_group"], "branch-x-fedora-45")
-        self.assertEqual(out["workloadctl_group"], "fedora-45")
+        self.assertEqual(out["moatery_group"], "branch-filters-design-fedora-44")
+        self.assertEqual(out["workloadctl_group"], "fedora-44")
+
+    def test_a_branch_is_named_as_its_repositorys_ci_names_it(self):
+        """moatery's and workloadctl's branch-names: their tests hold the
+        same branch to the same group."""
+        for branch, group in (("Fix/no-Hosts.2", "branch-fix-no-hosts-2-fedora-45"),
+                              ("main", "fedora-45")):
+            with self.subTest(branch=branch):
+                done, out, _ = self.setup(WORKLOADCTL_BRANCH=branch)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(out["workloadctl_group"], group)
 
     def test_a_tag_podman_cannot_push_is_refused(self):
         for tag in ("-x", "a b", "a/b", "x" * 65):
@@ -344,13 +355,6 @@ class BranchWorkflow(unittest.TestCase):
                 done, out, _ = self.setup(TAG=tag)
                 self.assertNotEqual(done.returncode, 0)
                 self.assertNotIn("tag", out)
-
-    def test_a_group_of_another_fedora_is_refused(self):
-        """moatery installs into its Fedora's Python."""
-        for group in ("fedora-44", "branch-x-fedora-44", "branch-x"):
-            with self.subTest(group=group):
-                done, _, _ = self.setup(MOATERY_GROUP=group)
-                self.assertNotEqual(done.returncode, 0)
 
     def test_the_labels_name_both_groups(self):
         build = self.step("base", BUILD)

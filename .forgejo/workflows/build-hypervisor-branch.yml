@@ -1,9 +1,9 @@
 name: Build Hypervisor Bootc (branch — amd + nvidia-negativo17)
 
-# The quick build of one Fedora with workloadctl and moatery from any group
-# of this forge's RPM registry: a branch's, which a dispatch of that
-# repository's CI on the branch publishes (branch-<slug>-fedora-<version>),
-# or main's (fedora-<version>), each package from its own.
+# The quick build of one Fedora with workloadctl and moatery each from a
+# branch: the RPMs a dispatch of that repository's CI on the branch
+# published to this forge's RPM registry (branch-<slug>-fedora-<version>),
+# or main's (fedora-<version>).
 #
 # Tags: with no `tag`, the quick workflows' scheme, floating tags moved. With
 # `tag` T, the base is pushed as <version>-T and each variant as
@@ -22,13 +22,13 @@ on:
         options:
           - '45'
           - '44'
-      workloadctl_group:
-        description: 'RPM registry group for workloadctl, e.g. branch-<slug>-fedora-45; empty is main (fedora-<version>)'
+      workloadctl_branch:
+        description: 'workloadctl branch whose dispatched build to install; empty is main'
         required: false
         default: ''
         type: string
-      moatery_group:
-        description: 'RPM registry group for moatery, e.g. branch-<slug>-fedora-45; empty is main (fedora-<version>)'
+      moatery_branch:
+        description: 'moatery branch whose dispatched build to install; empty is main'
         required: false
         default: ''
         type: string
@@ -70,8 +70,8 @@ jobs:
       - id: r
         env:
           TAG: ${{ inputs.tag }}
-          WORKLOADCTL_GROUP: ${{ inputs.workloadctl_group }}
-          MOATERY_GROUP: ${{ inputs.moatery_group }}
+          WORKLOADCTL_BRANCH: ${{ inputs.workloadctl_branch }}
+          MOATERY_BRANCH: ${{ inputs.moatery_branch }}
         run: |
           # One tag shared by base + variants for this run: the custom one,
           # or the date.
@@ -85,17 +85,18 @@ jobs:
             TAG=$(date +%Y%m%d-%H%M)
             custom=
           fi
-          # moatery installs into its Fedora's Python: a group of another
-          # Fedora's holds a build this image cannot install.
-          wl=${WORKLOADCTL_GROUP:-fedora-$VERSION}
-          moat=${MOATERY_GROUP:-fedora-$VERSION}
-          for group in "$wl" "$moat"; do
-            if ! printf '%s\n' "$group" |
-                grep -qxE "(branch-[a-z0-9-]+-)?fedora-$VERSION"; then
-              echo "::error::group '$group' is not fedora-$VERSION or a branch's for it"
-              exit 1
+          # A branch's registry group for this Fedora, as each repository's
+          # branch-names script names it: moatery installs into its
+          # Fedora's Python, so the group is this build's Fedora's.
+          group() {
+            if [ -z "$1" ] || [ "$1" = main ]; then
+              echo "fedora-$VERSION"
+            else
+              echo "branch-$(printf %s "$1" | tr A-Z a-z | tr -c a-z0-9- -)-fedora-$VERSION"
             fi
-          done
+          }
+          wl=$(group "$WORKLOADCTL_BRANCH")
+          moat=$(group "$MOATERY_BRANCH")
           {
             echo "stable=$(sh fedora-versions.sh stable)"
             echo "rechunker=$(sh fedora-versions.sh rechunker)"

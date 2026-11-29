@@ -98,6 +98,8 @@ RUN echo -e "blacklist nouveau\noptions nouveau modeset=0" \
     > /etc/modprobe.d/nvidia-kms.conf && \
     echo -e "nvidia\nnvidia_uvm\nnvidia_drm\nnvidia_modeset" \
     > /etc/modules-load.d/nvidia.conf
+COPY systemd/modules-load-serial.conf \
+     /usr/lib/systemd/system/systemd-modules-load.service.d/50-serial.conf
 
 # SELinux: let containers use the NVIDIA device nodes. The base image grants no
 # device access host-wide (see the SELinux block in hypervisor.Containerfile);

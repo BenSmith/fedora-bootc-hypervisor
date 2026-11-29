@@ -112,6 +112,7 @@ security/
 
 systemd/
   emergency-access.conf                   Emergency shell drop-in
+  modules-load-serial.conf                systemd-modules-load one module at a time (NVIDIA images)
 
 containers.conf.d/10-pasta-no-splice.conf Disable pasta's loopback splice() fast path (throughput regression)
 registries.conf.d/mirrors.conf            Route public-registry pulls through the registry.local pull-through cache.
